@@ -48,23 +48,23 @@ namespace FixedTextEditor
             }
         }
 
-        public static void RenameFile(string _currentDirectory, string old_path)
+        public static void RenameFile(string _currentDirectory, string oldPath)
         {
 
             Console.Write("  Enter new name: ");
-            string new_name = Console.ReadLine();
+            string newName = Console.ReadLine();
 
-            if (string.IsNullOrEmpty(new_name))
+            if (string.IsNullOrEmpty(newName))
             {
                 Console.WriteLine("  Empty filename!");
                 return;
             }
 
-            string new_path = Path.Combine(_currentDirectory, new_name);
+            string newPath = Path.Combine(_currentDirectory, newName);
 
             try
             {
-                File.Move(old_path, new_path, overwrite: false);
+                File.Move(oldPath, newPath, overwrite: false);
                 Console.WriteLine("  File renamed!");
             }
             catch (Exception e)

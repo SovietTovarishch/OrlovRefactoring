@@ -5,11 +5,10 @@ namespace FixedTextEditor
 {
     public class SearchEngine
     {
-        private static List<string> _search_results = new List<string>();
-        public static void SearchInFile(string buffer)
+        public static void SearchInFile(string fileContent)
         {
-            
-            if (string.IsNullOrEmpty(buffer))
+            List<string> searchResults = new List<string>();
+            if (string.IsNullOrEmpty(fileContent))
             {
                 Console.WriteLine("\n  Open file first!");
                 return;
@@ -26,16 +25,14 @@ namespace FixedTextEditor
                 Console.WriteLine("\n  Empty query!");
                 return;
             }
-
-            _search_results.Clear();
             
 
-            for (int i = 0; i < buffer.Length; i++)
+            for (int i = 0; i < fileContent.Length; i++)
             {
-                var sub = buffer.Substring(i, Math.Min(query.Length, buffer.Length - i));
+                var sub = fileContent.Substring(i, Math.Min(query.Length, fileContent.Length - i));
                 if (sub == query)
                 {
-                    _search_results.Add(i.ToString());
+                    searchResults.Add(i.ToString());
                 }
 
             }
@@ -45,24 +42,24 @@ namespace FixedTextEditor
             UIHelper.PrintBorder("SEARCH RESULTS");
 
             Console.WriteLine($"  Query: '{query}'");
-            Console.WriteLine($"  Found: {_search_results.Count}");
+            Console.WriteLine($"  Found: {searchResults.Count}");
 
             UIHelper.PrintSeparator();
 
-            if (_search_results.Count == 0)
+            if (searchResults.Count == 0)
             {
                 Console.WriteLine("  Not found");
             }
             else
             {
-                for (int pos = 0; pos < _search_results.Count && pos < 20; pos++)
+                for (int pos = 0; pos < searchResults.Count && pos < 20; pos++)
                 {
-                    Console.WriteLine($"  {pos + 1}. Position {_search_results[pos]}");
+                    Console.WriteLine($"  {pos + 1}. Position {searchResults[pos]}");
                 }
 
-                if (_search_results.Count > 20)
+                if (searchResults.Count > 20)
                 {
-                    Console.WriteLine($"  ... and {_search_results.Count - 20} more");
+                    Console.WriteLine($"  ... and {searchResults.Count - 20} more");
                 }
             }
             UIHelper.PrintSeparator();

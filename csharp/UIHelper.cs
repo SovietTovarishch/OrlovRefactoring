@@ -49,14 +49,14 @@ namespace FixedTextEditor
         {
             Console.Write("  " + index.ToString().PadRight(4));
 
-            string display_name = name;
+            string displayName = name;
             if (name.Length > 36)
             {
-                display_name = name.Substring(0, 33) + "...";
+                displayName = name.Substring(0, 33) + "...";
             }
 
             
-            Console.Write(display_name.PadRight(40) + " ");
+            Console.Write(displayName.PadRight(40) + " ");
 
             if (isDir)
             {
@@ -65,29 +65,29 @@ namespace FixedTextEditor
             }
             else
             {
-                string size_str = "";
+                string sizeStr = "";
                 try
                 {
                     if (size < 1024)
                     {
-                        size_str = size.ToString() + " B";
+                        sizeStr = size.ToString() + " B";
                     }
                     else if (size < 1024 * 1024)
                     {
-                        size_str = (size / 1024).ToString() + " KB";
+                        sizeStr = (size / 1024).ToString() + " KB";
                     }
                     else
                     {
-                        size_str = (size / (1024 * 1024)).ToString() + " MB";
+                        sizeStr = (size / (1024 * 1024)).ToString() + " MB";
                     }
                 }
                 catch (Exception e) 
                 {
                     Console.WriteLine($"  Error: {e.Message}");
-                    size_str = "?"; 
+                    sizeStr = "?"; 
                 }
 
-                Console.Write(size_str.PadRight(15));
+                Console.Write(sizeStr.PadRight(15));
                 Console.WriteLine("File");
             }
         }

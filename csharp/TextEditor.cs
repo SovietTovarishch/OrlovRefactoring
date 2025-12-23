@@ -7,8 +7,8 @@ namespace FixedTextEditor
 {
     public class TextEditor
     {
-        private static string _currentEditFile = "";
-        public static string editor_buffer = "";
+        private static string _currentFile = "";
+        public static string fileContent = "";
         public static void ReadFile(string filename)
         {
 
@@ -18,8 +18,8 @@ namespace FixedTextEditor
                 
                 content = content + "\n" + new string(' ', 5);
 
-                _currentEditFile = filename;
-                editor_buffer = content;
+                _currentFile = filename;
+                fileContent = content;
 
 
                 Console.Clear();
@@ -41,7 +41,7 @@ namespace FixedTextEditor
 
         public static void EditFile()
         {
-            if (string.IsNullOrEmpty(_currentEditFile))
+            if (string.IsNullOrEmpty(_currentFile))
             {
                 Console.WriteLine("\n  Open file first!");
                 return;
@@ -49,8 +49,8 @@ namespace FixedTextEditor
 
             Console.Clear();
             UIHelper.PrintBorder("EDIT FILE");
-            Console.WriteLine($"  File: {_currentEditFile}");
-            Console.WriteLine($"  Size: {editor_buffer.Length} bytes");
+            Console.WriteLine($"  File: {_currentFile}");
+            Console.WriteLine($"  Size: {fileContent.Length} bytes");
             UIHelper.PrintSeparator();
             Console.WriteLine("\n  Enter new content (EOF on new line to finish):");
             UIHelper.PrintSeparator();
@@ -65,14 +65,14 @@ namespace FixedTextEditor
                 new_content = new_content + line + "\n"; 
             }
 
-            editor_buffer = new_content;
+            fileContent = new_content;
 
             Console.WriteLine("\n  Content modified (not saved)!");
         }
 
         public static void SaveFile()
         {
-            if (string.IsNullOrEmpty(_currentEditFile))
+            if (string.IsNullOrEmpty(_currentFile))
             {
                 Console.WriteLine("\n  No open file!");
                 return;
@@ -80,13 +80,13 @@ namespace FixedTextEditor
 
             Console.Clear();
             UIHelper.PrintBorder("SAVE FILE");
-            Console.WriteLine($"  File: {_currentEditFile}");
-            Console.WriteLine($"  Size: {editor_buffer.Length} bytes");
+            Console.WriteLine($"  File: {_currentFile}");
+            Console.WriteLine($"  Size: {fileContent.Length} bytes");
             UIHelper.PrintSeparator();
 
             try
             {
-                File.WriteAllText(_currentEditFile, editor_buffer);
+                File.WriteAllText(_currentFile, fileContent);
                
                 Console.WriteLine("  File saved successfully!");
             }
@@ -98,7 +98,7 @@ namespace FixedTextEditor
 
         public static void CreateBackup()
         {
-            if (string.IsNullOrEmpty(_currentEditFile))
+            if (string.IsNullOrEmpty(_currentFile))
             {
                 Console.WriteLine("\n  No open file!");
                 return;
@@ -106,13 +106,13 @@ namespace FixedTextEditor
 
             Console.Clear();
             UIHelper.PrintBorder("CREATE BACKUP");
-            Console.WriteLine($"  File: {_currentEditFile}");
+            Console.WriteLine($"  File: {_currentFile}");
             UIHelper.PrintSeparator();
 
             try
             {
-                string backup_name = _currentEditFile + ".backup";
-                File.WriteAllText(backup_name, editor_buffer);
+                string backup_name = _currentFile + ".backup";
+                File.WriteAllText(backup_name, fileContent);
 
                 Console.WriteLine($"  Backup created: {backup_name}");
             }

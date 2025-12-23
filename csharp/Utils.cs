@@ -62,11 +62,11 @@ namespace FixedTextEditor
             }
             else if (!string.IsNullOrEmpty(newdir))
             {
-                string test_path = Path.Combine(_currentDirectory, newdir);
-                if (Directory.Exists(test_path))
+                string testPath = Path.Combine(_currentDirectory, newdir);
+                if (Directory.Exists(testPath))
                 {
-                    Console.WriteLine($"  Changed to: {_currentDirectory}");
-                    return test_path;
+                    Console.WriteLine($"  Changed to: {testPath}");
+                    return testPath;
                 }
                 else
                 {

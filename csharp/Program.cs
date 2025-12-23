@@ -47,7 +47,7 @@ namespace FixedTextEditor
                         break;
                     case 4:
 
-                        SearchEngine.SearchInFile(TextEditor.editor_buffer);
+                        SearchEngine.SearchInFile(TextEditor.fileContent);
 
                         break;
                     case 5:
