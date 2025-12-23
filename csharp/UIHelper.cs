@@ -3,9 +3,11 @@ using System.Collections.Generic;
 
 namespace FixedTextEditor
 {
+    //Класс отвечающий за UI
     public static class UIHelper
     {
-        private static int width = 76;
+        
+        private static int width = 76; //Переменная отвечающая за длину линии разделения
 
         public static void PrintBorder(string title = "")
         {
