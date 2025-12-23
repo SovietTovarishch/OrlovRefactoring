@@ -4,8 +4,10 @@ using System.IO;
 
 namespace FixedTextEditor
 {
+    //Класс с впомогательными функциями
     public class Utils
     {
+        //Получение сортированного списка файлов
         public static List<string> GetSortedFiles(string _currentDirectory)
         {
 
@@ -51,6 +53,7 @@ namespace FixedTextEditor
                 Console.WriteLine($"  Error: {e.Message}");
             }
         }
+        //Установка просматриваемой папки
         public static string NavigateDirectory(string _currentDirectory)
         {
             Console.Write("\n  Enter path (.. for parent): ");
